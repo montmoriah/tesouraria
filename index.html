@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tesouraria — Mont' Moriah nº 3998</title>
+  <link rel="icon" type="image/png" href="img/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+</head>
+<body>
+
+  <!-- LOGIN -->
+  <div id="login" class="login hidden">
+    <form id="login-form" class="login-box">
+      <img src="img/brasao.png" alt="Brasão da Loja" class="login-brasao">
+      <h1>Tesouraria</h1>
+      <p class="muted">A∴R∴L∴S∴ Mont' Moriah nº 3998 — Sorocaba/SP</p>
+      <label>E-mail<input type="email" id="login-email" required autocomplete="username"></label>
+      <label>Senha<input type="password" id="login-senha" required autocomplete="current-password"></label>
+      <button class="btn btn-primary w100" type="submit">Entrar</button>
+      <button class="btn-link" type="button" id="btn-esqueci">Esqueci minha senha</button>
+      <p id="login-msg" class="login-msg"></p>
+    </form>
+  </div>
+
+  <!-- APP -->
+  <div id="app" class="app hidden">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <img src="img/brasao.png" alt="">
+        <div>
+          <strong>Mont' Moriah nº 3998</strong>
+          <span>Tesouraria · A∴R∴L∴S∴</span>
+        </div>
+      </div>
+      <nav id="nav">
+        <button data-tab="painel">Painel</button>
+        <button data-tab="lancamentos">Entradas e saídas</button>
+        <button data-tab="mensalidades">Mensalidades</button>
+        <button data-tab="irmaos">Cadastro dos Irmãos</button>
+        <button data-tab="fluxo">Fluxo de caixa</button>
+        <button data-tab="balancete">Balancete</button>
+        <button data-tab="orcamento">Previsão orçamentária</button>
+        <button data-tab="config">Configurações</button>
+      </nav>
+      <div class="sidebar-foot">
+        <span id="user-email"></span>
+        <button class="btn-link light" id="btn-sair">Sair</button>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <button class="menu-btn" id="menu-btn" aria-label="Menu">☰</button>
+        <h1 id="tab-title">Painel</h1>
+        <div id="top-actions" class="top-actions"></div>
+      </header>
+      <div id="demo-banner" class="demo-banner hidden">
+        Modo demonstração — dados de exemplo guardados só neste navegador. Preencha <code>js/config.js</code> para ligar ao Supabase.
+        <button class="btn-link" id="btn-reset-demo">Restaurar exemplo</button>
+      </div>
+      <section id="view" class="view"></section>
+    </main>
+  </div>
+
+  <!-- MODAL -->
+  <div id="modal" class="modal hidden">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3 id="modal-title"></h3>
+        <button class="modal-x" data-close>&times;</button>
+      </div>
+      <div id="modal-body" class="modal-body"></div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script src="js/config.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
